@@ -1,6 +1,6 @@
 import type React from "react"
 import type { Metadata, Viewport } from "next"
-import { JetBrains_Mono, Manrope, Sora } from "next/font/google"
+import { Instrument_Serif, JetBrains_Mono, Manrope, Sora } from "next/font/google"
 import { Analytics } from "@vercel/analytics/next"
 import { Suspense } from "react"
 import { Backgrounds } from "@/components/backgrounds"
@@ -26,6 +26,15 @@ const jetbrainsMono = JetBrains_Mono({
   subsets: ["latin"],
   weight: ["400"],
   variable: "--font-jetbrains-mono",
+  display: "swap",
+})
+
+/* Italic accent for display headings. */
+const instrumentSerif = Instrument_Serif({
+  subsets: ["latin"],
+  weight: ["400"],
+  style: ["italic"],
+  variable: "--font-instrument-serif",
   display: "swap",
 })
 
@@ -61,10 +70,10 @@ export default function RootLayout({
   return (
     <html lang="en" className="dark">
       <body
-        className={`${sora.variable} ${manrope.variable} ${jetbrainsMono.variable} font-sans`}
+        className={`${sora.variable} ${manrope.variable} ${jetbrainsMono.variable} ${instrumentSerif.variable} font-sans`}
       >
         <noscript>
-          <style>{".reveal{opacity:1!important;transform:none!important}"}</style>
+          <style>{".reveal,.enter,.enter-rule,.stagger-item{opacity:1!important;transform:none!important;animation:none!important}"}</style>
         </noscript>
         <a
           href="#main"
