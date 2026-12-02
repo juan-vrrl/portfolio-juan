@@ -37,16 +37,11 @@ export default function HomePage() {
           <div className="absolute inset-0 bg-grid-fade opacity-50" />
         </div>
 
-        <Enter className="relative flex items-center justify-between gap-6">
+        <Enter className="relative">
           <p className="font-mono text-[10px] uppercase tracking-[0.22em] text-muted-foreground/80">
             Portfolio
             <span className="mx-2 text-primary/60">/</span>
             Index
-          </p>
-          <p className="hidden font-mono text-[10px] uppercase tracking-[0.22em] text-muted-foreground/80 sm:block">
-            Institut Teknologi Sumatera
-            <span className="mx-2 text-primary/60">/</span>
-            Class of 2025
           </p>
         </Enter>
 
@@ -62,9 +57,7 @@ export default function HomePage() {
             <Enter delay={130}>
               <h1 className="mt-5 font-display text-[clamp(2.5rem,12vw,6.75rem)] font-semibold leading-[0.92] tracking-[-0.04em]">
                 Juan Verrel
-                <span className="accent-serif text-gradient block pb-[0.08em] pr-[0.12em] text-[1.1em] leading-[0.98]">
-                  Tanuwijaya
-                </span>
+                <span className="text-gradient block pb-[0.12em]">Tanuwijaya</span>
               </h1>
             </Enter>
 

@@ -60,12 +60,18 @@ export default function AboutPage() {
                       fill
                       priority
                       quality={90}
-                      sizes="(max-width: 640px) 200px, (max-width: 1024px) 220px, 240px"
+                      /*
+                       * The source is square but the frame is 4:5, so `cover`
+                       * draws it at the frame's height: 1.25x the frame width.
+                       * Sizes must describe that drawn width, or the browser
+                       * picks a smaller file and upscales it.
+                       */
+                      sizes="(min-width: 1024px) 300px, (min-width: 640px) 275px, 250px"
                       className="object-cover object-center"
                     />
                     <div
                       aria-hidden="true"
-                      className="absolute inset-0 bg-gradient-to-t from-background/90 via-background/5 to-transparent"
+                      className="absolute inset-x-0 bottom-0 h-2/5 bg-gradient-to-t from-background/90 to-transparent"
                     />
                     <div className="absolute inset-x-3 bottom-3 rounded-xl border border-border/60 bg-background/85 px-3.5 py-3">
                       <p className="font-mono text-[10px] uppercase tracking-[0.18em] text-primary">
