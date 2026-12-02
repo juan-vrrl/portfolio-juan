@@ -25,7 +25,7 @@ export function FloatingNavigation() {
       aria-label="Primary"
       className="fixed inset-x-0 bottom-0 z-50 flex justify-center px-4 pb-[max(0.75rem,env(safe-area-inset-bottom))] lg:inset-x-auto lg:bottom-auto lg:left-6 lg:top-1/2 lg:-translate-y-1/2 lg:px-0 lg:pb-0"
     >
-      <div className="flex items-end gap-1 rounded-2xl border border-border/70 bg-background/80 p-1.5 shadow-[0_18px_50px_-20px_rgba(0,0,0,0.9)] backdrop-blur-xl lg:flex-col lg:items-center lg:gap-1 lg:rounded-full lg:p-2">
+      <div className="nav-dock flex items-end gap-1 rounded-2xl p-1.5 lg:flex-col lg:items-center lg:gap-1 lg:rounded-full lg:p-2">
         <Link
           href="/"
           aria-label="Juan Verrel — home"
@@ -51,6 +51,14 @@ export function FloatingNavigation() {
                   : "text-muted-foreground hover:bg-white/5 hover:text-foreground"
               )}
             >
+              {/* Active marker: a bar under the tab on mobile, beside it on desktop */}
+              <span
+                aria-hidden="true"
+                className={cn(
+                  "absolute bottom-1 left-1/2 h-0.5 w-5 -translate-x-1/2 rounded-full bg-primary transition-[opacity,transform] duration-300 lg:-left-2 lg:bottom-auto lg:top-1/2 lg:h-5 lg:w-0.5 lg:-translate-y-1/2 lg:translate-x-0",
+                  isActive ? "scale-100 opacity-100" : "scale-50 opacity-0"
+                )}
+              />
               <Icon className="h-[18px] w-[18px] lg:h-5 lg:w-5" aria-hidden="true" />
               <span className="leading-none lg:sr-only">{item.label}</span>
 
