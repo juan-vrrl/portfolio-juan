@@ -20,6 +20,10 @@ interface ProjectCardProps {
   category?: string
   liveUrl?: string
   githubUrl?: string | string[]
+  /* Position in the full project list, shown as a plate number. */
+  index?: number
+  /* Above-the-fold cards load their image eagerly. */
+  priority?: boolean
 }
 
 function GithubLinks({
@@ -40,7 +44,7 @@ function GithubLinks({
         aria-label={`${variant === "dialog" ? "View source on " : ""}GitHub`}
         className={
           variant === "dialog"
-            ? "inline-flex h-11 items-center gap-2 rounded-lg border border-border/70 bg-background/50 px-4 text-sm font-medium transition-colors hover:border-primary/40 hover:bg-card sm:h-10"
+            ? "inline-flex h-11 items-center gap-2 rounded-full border border-border/70 bg-background/50 px-5 text-sm font-medium transition-colors hover:border-primary/40 hover:bg-background sm:h-10"
             : "inline-flex h-11 w-11 cursor-pointer items-center justify-center rounded-md border border-border/60 text-muted-foreground transition-colors hover:border-primary/40 hover:text-primary sm:h-8 sm:w-8"
         }
       >
@@ -61,7 +65,7 @@ function GithubLinks({
           aria-label={index === 0 ? "View frontend source" : "View backend source"}
           className={
             variant === "dialog"
-              ? "inline-flex h-11 items-center gap-2 rounded-lg border border-border/70 bg-background/50 px-4 text-sm font-medium transition-colors hover:border-primary/40 hover:bg-card sm:h-10"
+              ? "inline-flex h-11 items-center gap-2 rounded-full border border-border/70 bg-background/50 px-5 text-sm font-medium transition-colors hover:border-primary/40 hover:bg-background sm:h-10"
               : "inline-flex h-11 w-11 cursor-pointer items-center justify-center rounded-md border border-border/60 text-muted-foreground transition-colors hover:border-primary/40 hover:text-primary sm:h-8 sm:w-8"
           }
         >
@@ -81,6 +85,8 @@ export function ProjectCard({
   category = "Project",
   liveUrl,
   githubUrl,
+  index,
+  priority = false,
 }: ProjectCardProps) {
   const githubUrls = githubUrl
     ? Array.isArray(githubUrl)
@@ -92,23 +98,32 @@ export function ProjectCard({
 
   return (
     <Dialog>
-      <article className="group relative flex h-full flex-col overflow-hidden rounded-2xl border border-border/60 bg-card/45 backdrop-blur-md transition-all duration-300 hover:-translate-y-1 hover:border-primary/35 hover:bg-card/60 hover:shadow-[0_24px_60px_-28px_rgba(0,0,0,0.9)]">
+      <article className="surface surface-interactive group relative flex h-full flex-col overflow-hidden rounded-2xl hover:-translate-y-1">
         <div className="relative aspect-[16/10] overflow-hidden bg-secondary/40">
           <Image
             src={image || "/placeholder.svg"}
             alt={`${title} preview`}
             fill
             sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
-            className="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.04]"
+            priority={priority}
+            className="object-cover object-top transition-transform duration-700 ease-out group-hover:scale-[1.04]"
           />
           <div
             aria-hidden="true"
-            className="absolute inset-0 bg-gradient-to-t from-card/90 via-card/10 to-transparent"
+            className="absolute inset-x-0 bottom-0 h-1/4 bg-gradient-to-t from-card/95 to-transparent"
           />
 
-          <span className="absolute left-3 top-3 rounded-full border border-border/60 bg-background/75 px-2.5 py-1 font-mono text-[10px] uppercase tracking-[0.14em] text-primary backdrop-blur">
+          <span className="absolute left-3 top-3 rounded-full border border-border/70 bg-background/90 px-2.5 py-1 font-mono text-[10px] uppercase tracking-[0.14em] text-primary">
             {category}
           </span>
+          {index ? (
+            <span
+              aria-hidden="true"
+              className="absolute right-3 top-3 rounded-full border border-border/70 bg-background/90 px-2.5 py-1 font-mono text-[10px] tabular-nums tracking-[0.14em] text-muted-foreground"
+            >
+              {String(index).padStart(2, "0")}
+            </span>
+          ) : null}
         </div>
 
         <div className="flex flex-1 flex-col p-5">
@@ -168,7 +183,7 @@ export function ProjectCard({
         </div>
       </article>
 
-      <DialogContent className="max-h-[86vh] max-w-2xl gap-0 overflow-y-auto border-border/70 bg-card/95 p-0 backdrop-blur-xl">
+      <DialogContent className="max-h-[86vh] max-w-2xl gap-0 overflow-y-auto border-border/70 bg-card p-0">
         <DialogHeader className="sr-only">
           <DialogTitle>{title}</DialogTitle>
           <DialogDescription>{description}</DialogDescription>
@@ -218,7 +233,7 @@ export function ProjectCard({
                   href={liveUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex h-11 items-center gap-2 rounded-lg bg-primary px-4 text-sm font-semibold text-primary-foreground transition-colors hover:bg-primary/90 sm:h-10"
+                  className="inline-flex h-11 items-center gap-2 rounded-full bg-primary px-5 text-sm font-semibold text-primary-foreground transition-colors hover:bg-primary/90 sm:h-10"
                 >
                   <ExternalLink className="h-4 w-4" aria-hidden="true" />
                   Live demo
