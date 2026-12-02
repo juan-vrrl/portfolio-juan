@@ -6,7 +6,7 @@ A personal portfolio for a full-stack developer, built with Next.js 14, TypeScri
 
 - `/` — Left-aligned hero with a role typewriter, core stack, social links, and CV download.
 - `/about` — Profile, quick facts, education timeline, and a brand-icon skills grid.
-- `/projects` — Filterable project grid with case-study dialogs, live links, and source links.
+- `/projects` — Project explorer: a filterable, numbered index beside a sticky browser-window stage on desktop, an in-place accordion on mobile.
 
 ## Stack
 
@@ -43,7 +43,7 @@ app/
   globals.css          # Design tokens, utilities, reveal/motion rules
   page.tsx             # Home
   about/page.tsx       # About
-  projects/page.tsx    # Projects + filtering
+  projects/page.tsx    # Projects page shell and metadata
 components/
   backgrounds.tsx      # Persistent Vanta layers (lazy build, pause/resume, frame governor)
   vanta-effects.ts     # Effect options and render budget per route
@@ -54,13 +54,14 @@ components/
   section-heading.tsx
   skills-section.tsx
   education-timeline.tsx
-  project-card.tsx
+  project-explorer.tsx # Project index, filter, stage, and mobile accordion
   tech-icons.tsx
   typing-phrases.tsx
   social-links.tsx
   ui/                  # shadcn-style primitives
 lib/
   backdrop.ts          # "Background is ready" signal for foreground motion
+  projects.ts          # Project data
   utils.ts
 public/                # Images, CV, favicon
 ```
@@ -70,6 +71,10 @@ public/                # Images, CV, favicon
 - All motion respects `prefers-reduced-motion`.
 - Above-the-fold content uses the `.enter` CSS animation, so it paints and animates without waiting for hydration. `Reveal` is only for content further down the page.
 - Panels use the `.surface` utility (a near-opaque tint with a lit top edge) rather than `backdrop-filter`. A backdrop blur over an animated canvas is recomputed every frame, so avoid adding one to anything that sits on the page background.
+
+### Projects
+
+Project entries live in `lib/projects.ts`; add one there and it appears in the index with the next number. `components/project-explorer.tsx` shows the selected project in a sticky stage on large screens and expands it in place below `lg`. A preview image is only requested once its project has been opened, hovered, or focused, and the stage cross-fades between the ones already loaded. Arrow keys, Home, and End move through the index.
 
 ### Backgrounds
 

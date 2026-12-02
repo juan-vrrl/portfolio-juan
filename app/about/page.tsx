@@ -11,8 +11,6 @@ import { PageShell } from "@/components/page-shell"
 const quickFacts = [
   { label: "Degree", value: "S1 Informatics Engineering" },
   { label: "University", value: "Institut Teknologi Sumatera" },
-  { label: "Focus", value: "Full-stack web & APIs" },
-  { label: "Class of", value: "2025" },
 ]
 
 const focusAreas = [

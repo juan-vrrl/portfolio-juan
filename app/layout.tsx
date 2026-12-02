@@ -73,7 +73,7 @@ export default function RootLayout({
         className={`${sora.variable} ${manrope.variable} ${jetbrainsMono.variable} ${instrumentSerif.variable} font-sans`}
       >
         <noscript>
-          <style>{".reveal,.enter,.enter-rule,.stagger-item{opacity:1!important;transform:none!important;animation:none!important}"}</style>
+          <style>{".reveal,.enter,.enter-rule,.stagger-item,.swap-in{opacity:1!important;transform:none!important;animation:none!important}"}</style>
         </noscript>
         <a
           href="#main"
