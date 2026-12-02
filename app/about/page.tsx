@@ -2,6 +2,7 @@ import Image from "next/image"
 import Link from "next/link"
 import { ArrowUpRight, Download } from "lucide-react"
 import { EducationTimeline } from "@/components/education-timeline"
+import { Enter } from "@/components/enter"
 import { Reveal } from "@/components/reveal"
 import { SectionHeading } from "@/components/section-heading"
 import { SkillsSection } from "@/components/skills-section"
@@ -26,24 +27,27 @@ export default function AboutPage() {
     <PageShell>
       <div
         aria-hidden="true"
-        className="pointer-events-none fixed inset-0 z-[1] bg-gradient-to-b from-background/60 via-background/35 to-background/80"
+        className="pointer-events-none fixed inset-0 z-[1] bg-gradient-to-b from-background/65 via-background/40 to-background/85"
       />
       <main
         id="main"
         className="relative z-10 px-5 pb-32 pt-24 lg:px-8 lg:pb-20 lg:pl-28 lg:pt-28"
       >
         <div className="mx-auto max-w-6xl">
-          <Reveal>
+          <Enter>
             <SectionHeading
+              as="h1"
+              index="01"
               eyebrow="About"
-              title="Engineering thoughtful interfaces and reliable systems."
+              title="Engineering thoughtful interfaces and"
+              accent="reliable systems."
               description="A full-stack developer's toolkit is only useful when the whole stack works together — from the first pixel to the last query."
             />
-          </Reveal>
+          </Enter>
 
           <div className="mt-12 grid gap-10 lg:grid-cols-[300px_minmax(0,1fr)] lg:gap-14">
             <aside className="lg:sticky lg:top-28 lg:self-start">
-              <Reveal>
+              <Enter delay={120}>
                 <div className="relative mx-auto w-full max-w-[200px] sm:max-w-[220px] lg:mx-0 lg:max-w-[240px]">
                   <div
                     aria-hidden="true"
@@ -63,7 +67,7 @@ export default function AboutPage() {
                       aria-hidden="true"
                       className="absolute inset-0 bg-gradient-to-t from-background/90 via-background/5 to-transparent"
                     />
-                    <div className="absolute inset-x-3 bottom-3 rounded-xl border border-border/60 bg-background/70 px-3.5 py-3 backdrop-blur-md">
+                    <div className="absolute inset-x-3 bottom-3 rounded-xl border border-border/60 bg-background/85 px-3.5 py-3">
                       <p className="font-mono text-[10px] uppercase tracking-[0.18em] text-primary">
                         Software engineer
                       </p>
@@ -73,10 +77,10 @@ export default function AboutPage() {
                     </div>
                   </div>
                 </div>
-              </Reveal>
+              </Enter>
 
-              <Reveal delay={100}>
-                <dl className="mt-6 overflow-hidden rounded-xl border border-border/60 bg-border/40 [&>div]:bg-card/40">
+              <Enter delay={200}>
+                <dl className="surface mt-6 overflow-hidden rounded-2xl">
                   {quickFacts.map((fact) => (
                     <div
                       key={fact.label}
@@ -91,24 +95,24 @@ export default function AboutPage() {
                     </div>
                   ))}
                 </dl>
-              </Reveal>
+              </Enter>
 
-              <Reveal delay={160}>
+              <Enter delay={260}>
                 <a
                   href="/cv.pdf"
                   download="Juan_Verrel_Tanuwijaya_CV.pdf"
-                  className="mt-3 inline-flex h-11 w-full items-center justify-center gap-2 rounded-lg border border-border/70 bg-background/40 px-4 text-sm font-medium text-foreground backdrop-blur-sm transition-colors hover:border-primary/40 hover:bg-card/60 sm:h-10"
+                  className="mt-3 inline-flex h-11 w-full items-center justify-center gap-2 rounded-full border border-border/80 bg-background/55 px-4 text-sm font-medium text-foreground transition-colors hover:border-primary/45 hover:bg-card/80"
                 >
                   <Download className="h-4 w-4" aria-hidden="true" />
                   Download CV
                 </a>
-              </Reveal>
+              </Enter>
             </aside>
 
-            <div className="space-y-14">
-              <Reveal>
+            <div className="space-y-16">
+              <Enter delay={180}>
                 <div className="space-y-4">
-                  <p className="max-w-2xl text-lg leading-relaxed text-foreground text-pretty">
+                  <p className="max-w-2xl text-xl leading-relaxed text-foreground text-pretty sm:text-[1.35rem] sm:leading-[1.55]">
                     Hello — I&apos;m{" "}
                     <span className="font-semibold text-primary">
                       Juan Verrel Tanuwijaya
@@ -129,18 +133,19 @@ export default function AboutPage() {
                     {focusAreas.map((area) => (
                       <li
                         key={area}
-                        className="rounded-full border border-border/60 bg-card/40 px-3 py-1.5 text-xs text-muted-foreground"
+                        className="rounded-full border border-border/60 bg-background/55 px-3 py-1.5 text-xs text-muted-foreground"
                       >
                         {area}
                       </li>
                     ))}
                   </ul>
                 </div>
-              </Reveal>
+              </Enter>
 
               <section aria-label="Education">
                 <Reveal>
                   <SectionHeading
+                    index="02"
                     eyebrow="Background"
                     title="Education"
                     description="Formal study and focused programs that shaped how I build software."
@@ -154,8 +159,10 @@ export default function AboutPage() {
               <section aria-label="Skills">
                 <Reveal>
                   <SectionHeading
+                    index="03"
                     eyebrow="Toolkit"
-                    title="Technologies I work with"
+                    title="Technologies I"
+                    accent="work with"
                     description="The languages, frameworks, and tools I reach for when shipping a product."
                   />
                 </Reveal>
@@ -165,7 +172,7 @@ export default function AboutPage() {
               </section>
 
               <Reveal>
-                <div className="flex flex-col gap-4 rounded-xl border border-border/60 bg-card/35 p-5 backdrop-blur-sm sm:flex-row sm:items-center sm:justify-between">
+                <div className="surface flex flex-col gap-4 rounded-2xl p-5 sm:flex-row sm:items-center sm:justify-between sm:p-6">
                   <div>
                     <p className="font-mono text-[10px] uppercase tracking-[0.18em] text-primary">
                       Selected work
@@ -176,7 +183,7 @@ export default function AboutPage() {
                   </div>
                   <Link
                     href="/projects"
-                    className="group inline-flex h-11 shrink-0 items-center gap-2 rounded-lg bg-primary px-4 text-sm font-semibold text-primary-foreground transition-colors hover:bg-primary/90 sm:h-10"
+                    className="group inline-flex h-11 shrink-0 items-center gap-2 rounded-full bg-primary px-5 text-sm font-semibold text-primary-foreground transition-colors hover:bg-primary/90"
                   >
                     View projects
                     <ArrowUpRight
