@@ -3,6 +3,7 @@
 import { useMemo, useState, type CSSProperties } from "react"
 import Link from "next/link"
 import { ArrowUpRight, Github } from "lucide-react"
+import { Enter } from "@/components/enter"
 import { ProjectCard } from "@/components/project-card"
 import { Reveal } from "@/components/reveal"
 import { SectionHeading } from "@/components/section-heading"
@@ -161,7 +162,7 @@ export default function ProjectsPage() {
     <PageShell>
       <div
         aria-hidden="true"
-        className="pointer-events-none fixed inset-0 z-[1] bg-gradient-to-b from-background/45 via-background/25 to-background/70"
+        className="pointer-events-none fixed inset-0 z-[1] bg-gradient-to-b from-background/55 via-background/30 to-background/75"
       />
       <main
         id="main"
@@ -169,17 +170,20 @@ export default function ProjectsPage() {
       >
         <div className="mx-auto max-w-6xl">
           <div className="flex flex-col gap-8 lg:flex-row lg:items-end lg:justify-between">
-            <Reveal>
+            <Enter>
               <SectionHeading
-                eyebrow="Selected work"
-                title="Projects"
+                as="h1"
+                index="01"
+                eyebrow="Projects"
+                title="Selected"
+                accent="work."
                 description="A collection of full-stack products, front-end interfaces, and back-end systems built for real users."
               />
-            </Reveal>
+            </Enter>
 
-            <Reveal delay={100}>
+            <Enter delay={120}>
               <div
-                className="flex flex-wrap gap-1.5 sm:gap-2"
+                className="surface grid grid-cols-2 gap-1 rounded-2xl p-1 sm:inline-flex sm:rounded-full"
                 role="group"
                 aria-label="Filter projects by type"
               >
@@ -193,10 +197,10 @@ export default function ProjectsPage() {
                       aria-pressed={isActive}
                       onClick={() => setActiveFilter(filter)}
                       className={cn(
-                        "inline-flex h-11 cursor-pointer items-center gap-2 rounded-full border px-3 text-xs font-medium transition-colors duration-200 sm:h-9 sm:px-3.5",
+                        "inline-flex h-11 cursor-pointer items-center justify-center gap-2 rounded-xl px-3.5 text-xs font-medium transition-colors duration-200 sm:h-9 sm:rounded-full",
                         isActive
-                          ? "border-primary/50 bg-primary/10 text-primary"
-                          : "border-border/60 bg-card/30 text-muted-foreground hover:bg-card/60 hover:text-foreground"
+                          ? "bg-primary text-primary-foreground"
+                          : "text-muted-foreground hover:bg-white/5 hover:text-foreground"
                       )}
                     >
                       {filter}
@@ -207,7 +211,7 @@ export default function ProjectsPage() {
                   )
                 })}
               </div>
-            </Reveal>
+            </Enter>
           </div>
 
           <p aria-live="polite" className="sr-only">
@@ -224,13 +228,17 @@ export default function ProjectsPage() {
                 className="stagger-item"
                 style={{ "--stagger": index } as CSSProperties}
               >
-                <ProjectCard {...project} />
+                <ProjectCard
+                  {...project}
+                  index={projects.indexOf(project) + 1}
+                  priority={index < 3}
+                />
               </div>
             ))}
           </div>
 
           <Reveal delay={120}>
-            <div className="mt-10 flex flex-col gap-4 rounded-xl border border-border/60 bg-card/35 p-5 backdrop-blur-sm sm:flex-row sm:items-center sm:justify-between">
+            <div className="surface mt-10 flex flex-col gap-4 rounded-2xl p-5 sm:flex-row sm:items-center sm:justify-between sm:p-6">
               <div>
                 <p className="font-mono text-[10px] uppercase tracking-[0.18em] text-primary">
                   More on GitHub
@@ -243,7 +251,7 @@ export default function ProjectsPage() {
                 href="https://github.com/juan-vrrl"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="group inline-flex h-11 shrink-0 items-center gap-2 rounded-lg border border-border/70 bg-background/50 px-4 text-sm font-medium transition-colors hover:border-primary/40 hover:bg-card sm:h-10"
+                className="group inline-flex h-11 shrink-0 items-center gap-2 rounded-full border border-border/80 bg-background/55 px-5 text-sm font-medium transition-colors hover:border-primary/45 hover:bg-card"
               >
                 <Github className="h-4 w-4" aria-hidden="true" />
                 GitHub profile
