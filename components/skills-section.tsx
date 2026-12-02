@@ -48,13 +48,13 @@ export function SkillsSection() {
 
         return (
           <Reveal key={category.title} delay={index * 70} className="h-full">
-            <div className="group/card h-full rounded-xl border border-border/60 bg-card/35 p-4 backdrop-blur-sm transition-colors duration-300 hover:border-primary/30 hover:bg-card/50">
+            <div className="surface surface-interactive h-full rounded-2xl p-4 sm:p-5">
               <div className="flex items-center justify-between gap-2">
                 <div className="flex items-center gap-2.5">
-                  <span className="flex h-8 w-8 items-center justify-center rounded-lg border border-border/60 bg-background/50 text-primary">
+                  <span className="flex h-8 w-8 items-center justify-center rounded-lg border border-border/60 bg-background/60 text-primary">
                     <Icon className="h-4 w-4" aria-hidden="true" />
                   </span>
-                  <h3 className="text-sm font-semibold text-foreground">
+                  <h3 className="font-display text-[15px] font-semibold text-foreground">
                     {category.title}
                   </h3>
                 </div>
@@ -63,15 +63,13 @@ export function SkillsSection() {
                 </span>
               </div>
 
-              <ul className="mt-3.5 space-y-0.5">
+              <ul className="mt-4 grid grid-cols-2 gap-1.5">
                 {category.skills.map((skill) => (
                   <li
                     key={skill}
-                    className="flex items-center gap-2.5 rounded-md px-1.5 py-1.5 text-[13px] text-muted-foreground transition-colors duration-200 hover:bg-white/[0.04] hover:text-foreground"
+                    className="flex min-w-0 items-center gap-2.5 rounded-lg border border-border/40 bg-background/45 px-2.5 py-2 text-[13px] text-muted-foreground transition-colors duration-200 hover:border-border hover:bg-background/70 hover:text-foreground"
                   >
-                    <span className="flex h-7 w-7 items-center justify-center rounded-md border border-border/50 bg-background/50">
-                      <TechIcon name={skill} className="h-4 w-4" />
-                    </span>
+                    <TechIcon name={skill} className="h-4 w-4" />
                     <span className="truncate">{skill}</span>
                   </li>
                 ))}
